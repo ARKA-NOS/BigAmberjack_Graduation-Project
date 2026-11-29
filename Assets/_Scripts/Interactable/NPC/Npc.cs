@@ -137,15 +137,20 @@ namespace _Scripts.Interactable.NPC
 
             if (choice.IsCancel)
             {
-                // 선택지 없이 취소 대사만 보여준다.
-                DialogueEvents.Show(new DialogueData(data.NpcName, data.CancelDialogue));
-                _closeRoutine = StartCoroutine(CloseAfterDelay());
+                ShowAndClose(data.CancelDialogue);
                 return;
             }
 
-            // TODO: 비용 검사 → InsufficientCostMessage 표시
+            // 비용을 치를 수 없으면 아무것도 소모하지 않는다. NPC는 남아 있어서 다시 말을 걸 수 있다.
+            if (!ChoiceCostSO.CanPayAll(choice.Costs, _owner))
+            {
+                ShowAndClose(data.InsufficientCostMessage);
+                return;
+            }
 
             Debug.Log($"{data.NpcName} : '{choice.ChoiceText}' 선택");
+
+            ChoiceCostSO.PayAll(choice.Costs, _owner);
 
             foreach (ChoiceEffectSO effect in choice.Effects)
             {
@@ -159,6 +164,13 @@ namespace _Scripts.Interactable.NPC
             // 재이용 불가 NPC는 첫 번째 이용 후 사라진다.
             if (!data.Reusable)
                 SetVisible(false);
+        }
+
+        // 선택지 없이 대사만 보여준 뒤 대화창을 닫는다.
+        private void ShowAndClose(string line)
+        {
+            DialogueEvents.Show(new DialogueData(data.NpcName, line));
+            _closeRoutine = StartCoroutine(CloseAfterDelay());
         }
 
         private IEnumerator CloseAfterDelay()

@@ -26,12 +26,16 @@ MonoBehaviour:
   <Choices>k__BackingField:
   - <ChoiceText>k__BackingField: "\uC2DC\uC220 \uBC1B\uB294\uB2E4"
     <IsCancel>k__BackingField: 0
+    <Costs>k__BackingField:
+    - {fileID: 11400000, guid: c48aa5b31d5dd4f478ed5798025712d5, type: 2}
     <Effects>k__BackingField:
-    - {fileID: 0}
+    - {fileID: 11400000, guid: 95a7070dcbeb010409e7e86c1f69ee97, type: 2}
   - <ChoiceText>k__BackingField: "\uAC70\uC808\uD55C\uB2E4"
     <IsCancel>k__BackingField: 1
+    <Costs>k__BackingField: []
     <Effects>k__BackingField: []
-  <InsufficientCostMessage>k__BackingField: "\uBE44\uC6A9 \uBD80\uC871 \uC5C6\uC74C"
+  <InsufficientCostMessage>k__BackingField: "\uACE8\uB4DC\uAC00 \uBD80\uC871\uD558\uAD70.
+    50\uACE8\uB4DC\uB294 \uAC00\uC838\uC624\uAC8C."
   <CancelDialogue>k__BackingField: "\uC544\uC27D\uAD70"
   <Reusable>k__BackingField: 0
   <UiFeedback>k__BackingField: 

@@ -4341,7 +4341,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 12
+      m_TileSpriteIndex: 17
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -6786,8 +6786,8 @@ Tilemap:
     m_Data: {fileID: -513969724, guid: a3cfcd90fa3a1b549842ad9f1242f76e, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 158292179, guid: b11b8976ca5f4c8d57c2d89b6738daf4, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 1400077419, guid: b11b8976ca5f4c8d57c2d89b6738daf4, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 7
     m_Data: {fileID: 159261771, guid: b11b8976ca5f4c8d57c2d89b6738daf4, type: 3}
   - m_RefCount: 5
@@ -6796,8 +6796,8 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 1400077419, guid: b11b8976ca5f4c8d57c2d89b6738daf4, type: 3}
   - m_RefCount: 4
     m_Data: {fileID: -333198780, guid: a3cfcd90fa3a1b549842ad9f1242f76e, type: 3}
   m_TileMatrixArray:
@@ -19017,7 +19017,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Maps.New_Map.MapSettingAsset.Room
   tilemap: {fileID: 4570404360356668334}
-  links:
-  - {fileID: 5316167397793591712}
-  - {fileID: 4533392001196659755}
   playerSpawnPoint: {fileID: 0}

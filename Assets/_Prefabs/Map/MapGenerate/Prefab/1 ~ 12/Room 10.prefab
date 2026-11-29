@@ -1987,8 +1987,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Maps.New_Map.MapSettingAsset.Room
   tilemap: {fileID: 8164684892555893707}
-  links:
-  - {fileID: 4642665649213828291}
   playerSpawnPoint: {fileID: 0}
 --- !u!1 &6993388649828769707
 GameObject:
@@ -3333,22 +3331,44 @@ CompositeCollider2D:
   m_ColliderPaths:
   - m_Collider: {fileID: 230302563531988423}
     m_ColliderPaths:
-    - - X: 5000000
-        Y: 5000000
-      - X: -5000000
-        Y: 5000000
-      - X: -5000000
-        Y: -5000000
-      - X: 5000000
-        Y: -5000000
-  - m_Collider: {fileID: 230302563531988423}
-    m_ColliderPaths: []
+    - - X: 120000000
+        Y: 40000000
+      - X: 110000000
+        Y: 40000000
+      - X: 110000000
+        Y: 0
+      - X: 0
+        Y: 0
+      - X: 0
+        Y: 30000000
+      - X: 40000000
+        Y: 30000000
+      - X: 40000000
+        Y: 90000000
+      - X: 120000000
+        Y: 90000000
+      - X: 120000000
+        Y: 110000000
+      - X: -20000000
+        Y: 110000000
+      - X: -20000000
+        Y: -20000000
+      - X: 120000000
+        Y: -20000000
   m_CompositePaths:
     m_Paths:
-    - - {x: 0.4999707, y: -0.5}
-      - {x: 0.4999707, y: 0.5}
-      - {x: -0.5, y: 0.4999707}
-      - {x: -0.4999707, y: -0.5}
+    - - {x: 11.99997, y: -2}
+      - {x: 11.99997, y: 4}
+      - {x: 11, y: 3.999971}
+      - {x: 10.99997, y: 0}
+      - {x: 0, y: 0.0000294}
+      - {x: 0.0000294, y: 3}
+      - {x: 4, y: 3.0000293}
+      - {x: 4.0000296, y: 9}
+      - {x: 12, y: 9.00003}
+      - {x: 11.99997, y: 11}
+      - {x: -2, y: 10.99997}
+      - {x: -1.9999708, y: -2}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0

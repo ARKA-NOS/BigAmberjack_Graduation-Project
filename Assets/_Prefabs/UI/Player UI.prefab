@@ -160,6 +160,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1987884690166390653}
+  - component: {fileID: 6084327761050926277}
   m_Layer: 0
   m_Name: Player UI
   m_TagString: Untagged
@@ -188,6 +189,20 @@ Transform:
   - {fileID: 7040189334806945113}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6084327761050926277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2085325315125954071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330099bc690828d4ca947ab13f37d754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.UI.RewardFeedback.RewardTextSpawner
+  popupPrefab: {fileID: 2693166151052095100, guid: d5318cfafb8e57f488c1557a050d57ca, type: 3}
+  offset: {x: 0, y: 2}
 --- !u!1 &2438750699028605958
 GameObject:
   m_ObjectHideFlags: 0

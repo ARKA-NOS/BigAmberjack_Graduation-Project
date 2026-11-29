@@ -21,6 +21,12 @@ namespace _Scripts.Agent.Players.QuestSystem.QuestBinder
             EventBus<AgentDamagedEvent>.UnSubscribe(Owner, OnDamaged);
         }
 
+        protected override void OnResetProgress()
+        {
+            _hitCounts.Clear();
+            _maxCount = 0;
+        }
+
         private void OnDamaged(AgentDamagedEvent evt)
         {
             ModuleOwner dealer = evt.DamageData.Dealer;

@@ -35,6 +35,8 @@ namespace _Scripts.Agent.Players.QuestSystem.QuestBinder
             playerInput.OnSkill2KeyPressed -= OnSkillKey;
         }
 
+        protected override void OnResetProgress() => _idleTime = 0f;
+
         private void OnSkillKey(bool isPressed)
         {
             if (isPressed) ResetIdle();

@@ -26,6 +26,8 @@ namespace _Scripts.Agent.Players.TitleSystem
         [Header("Stage Setting")]
         [Tooltip("첫 MapEnteredEvent가 오기 전까지 쓰는 시작 맵. 비워 두면 Stage가 없는 그룹만 진행한다.")]
         [SerializeField] private RoomDataSO startStage;
+        [Tooltip("켜 두면 그룹의 Stage와 상관없이 모든 칭호를 어느 맵에서나 진행한다(임시).")]
+        [SerializeField] private bool progressAllStages = true;
 
         private Dictionary<AbstractTitleSo,Title> _titles;
         private HashSet<AbstractTitleSo> _completedTitles;
@@ -163,7 +165,7 @@ namespace _Scripts.Agent.Players.TitleSystem
             foreach (TitleGroupSo group in titleGroups)
             {
                 if (group == null || group.TitleList == null) continue;
-                if (group.Stage != null && group.Stage != CurrentStage) continue;
+                if (!progressAllStages && group.Stage != null && group.Stage != CurrentStage) continue;
 
                 foreach (AbstractTitleSo titleSo in group.TitleList)
                 {

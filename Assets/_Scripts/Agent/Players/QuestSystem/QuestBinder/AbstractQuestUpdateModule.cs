@@ -27,6 +27,14 @@ namespace _Scripts.Agent.Players.QuestSystem.QuestBinder
 
         protected abstract void OnInit(ModuleOwner owner);
 
+        public void ResetProgress()
+        {
+            if (!_isInitialized) return;
+            OnResetProgress();
+        }
+
+        protected virtual void OnResetProgress() { }
+
         // OnInit에서 구독한 이벤트를 여기서 해제한다.
         protected virtual void OnRelease() { }
 

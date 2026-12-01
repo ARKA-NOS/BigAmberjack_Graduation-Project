@@ -44,7 +44,7 @@ namespace _Scripts.Maps.New_Map
 
         private void Start()
         {
-            EventBus<MapMoveEvent>.Raise(new MapMoveEvent());
+            EventBus<MapMoveEvent>.Raise(new MapMoveEvent(true));
         }
 
         private void OnDestroy()

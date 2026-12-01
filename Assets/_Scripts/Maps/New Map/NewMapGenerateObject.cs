@@ -8,9 +8,14 @@ namespace _Scripts.Maps.New_Map
     public class NewMapGenerateObject : MonoBehaviour, ICanInteract
     {
         public Vector2 Position => transform.position;
+        private bool _active = true;
         
         public void Interact(ModuleOwner owner)
-            => EventBus<MapMoveEvent>.Raise(new MapMoveEvent());
+        {
+            if(!_active) return;
+            _active = false;
+            EventBus<MapMoveEvent>.Raise(new MapMoveEvent());
+        }
         
     }
 }

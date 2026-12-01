@@ -23,6 +23,11 @@ namespace _Scripts.Maps.New_Map
         
         private void HandleMapMove(MapMoveEvent evt)
         {
+            if (evt.First)
+            {
+                _currentCount = 0;
+            }
+            
             _currentCount++;
             if (_currentCount < bossMapCycle)
             {

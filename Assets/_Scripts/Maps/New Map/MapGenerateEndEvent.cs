@@ -8,7 +8,12 @@ namespace _Scripts.Maps.New_Map
 {
     public struct MapMoveEvent : IEvent
     {
-        
+        public bool First;
+
+        public MapMoveEvent(bool first = false)
+        {
+            First = first;
+        }
     }
     
     public struct MapGenerateEvent : IEvent

@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8c175905cfcb394b838e7963ffd4f17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Interactable.NPC.TitleNpc
+  interactUIOffset: {x: 0, y: 2.1}
 --- !u!114 &2174739956993840495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1653a490e3764d74ea1a9e3905564265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SDW.Scripts.Interact.InteractionLock
-  lockRadius: 8
+  lockRadius: 12
   lockedVisual: {fileID: 0}
 --- !u!95 &7419075858078986667
 Animator:

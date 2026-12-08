@@ -69,37 +69,26 @@ namespace _Scripts.Agent.Players.InteractSystem
         }
 
         private void SetInteractUI()
-        {
-            InteractUISettingEvent evt = InteractUIEvent.InteractUISettingEvent;
-
-            Vector3 pos;
-            bool active;
-            
-            try
-            {
-                active = _interact != null;
-                pos = _interact?.Position ?? Vector2.zero;
-            }
-            catch
-            {
-                active = false;
-                pos = Vector3.zero;
-            }
-            
-            evt.Init(active, pos);
-            EventBus<InteractUISettingEvent>.Raise(evt);
-        }
-
+            => EventBus<InteractUISettingEvent>.Raise(
+                InteractUIEvent.InteractUISettingEvent.Init(
+                    TryGetInteractPos(out Vector2 pos), pos));
+        
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, interactDistance);
 
-            if (_interact != null)
-            {
-                Gizmos.color = Color.green;
-                Gizmos.DrawSphere(_interact.Position, 0.3f);
-            }
+            if (!TryGetInteractPos(out Vector2 pos)) return;
+            
+            Gizmos.color = Color.green;
+            Gizmos.DrawSphere(pos, 0.3f);
+        }
+        
+        private bool TryGetInteractPos(out Vector2 pos)
+        {
+            bool a = _interact as Object != null;
+            pos = a ? _interact.Position : Vector2.zero;
+            return a;
         }
     }
 }

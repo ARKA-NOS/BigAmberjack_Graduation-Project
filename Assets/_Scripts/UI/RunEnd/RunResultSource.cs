@@ -4,11 +4,13 @@ using _Scripts._Core._EventSystem;
 using _Scripts._Core._ServiceLocator;
 using _Scripts._Core.SceneSystem;
 using _Scripts.Agent.Enemies;
+using _Scripts.Agent.Enemies.Managers;
 using _Scripts.Agent.Players;
 using _Scripts.Currency;
 using _Scripts.DevLib.ModuleSystem;
 using _Scripts.Inventory;
 using _Scripts.Item;
+using _Scripts.UI.UI_System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
@@ -88,6 +90,8 @@ namespace _Scripts.UI.RunEnd
             return icons;
         }
 
+        public void SetWindowsLocked(bool locked) => ServiceLocator.Get<IUIWindowLock>()?.SetLocked(locked);
+
         public void LockPlayerInput()
         {
             IPlayerController player = ServiceLocator.Get<IPlayerController>();
@@ -95,9 +99,14 @@ namespace _Scripts.UI.RunEnd
                 player.SetInputActive(false);
         }
 
+        // 다른 창이 함께 멈춘 상태여도 TimeStopService가 요청자별로 관리한다.
+        public void PauseGame() => ServiceLocator.Get<TimeStopService>()?.SetPaused(this, true);
+
         // nextScene(예: Test Home)으로 이동한다. 비어 있으면 현재 씬을 다시 시작한다.
         public void GoNext(RunEndReason reason)
         {
+            SetWindowsLocked(false);
+            ResumeGame();
             RunResetter.ResetRun(reason);
 
             if (_nextScene != null)
@@ -105,6 +114,8 @@ namespace _Scripts.UI.RunEnd
             else
                 RestartScene();
         }
+
+        private void ResumeGame() => ServiceLocator.Get<TimeStopService>()?.SetPaused(this, false);
 
         private void HandleRunEnded(RunEndedEvent evt) => _runEnded?.Invoke(evt.Reason);
 

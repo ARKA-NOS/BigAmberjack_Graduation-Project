@@ -11,7 +11,7 @@ namespace _Scripts.Agent.Players.InteractSystem
         [SerializeField] private LayerMask interactLayer;
         [SerializeField] private float interactDistance = 5;
         
-        [SerializeField] private int resultSize = 10;
+        private const int ResultSize = 64;
         
         private ContactFilter2D contactFilter;
         
@@ -23,7 +23,7 @@ namespace _Scripts.Agent.Players.InteractSystem
         {
             base.Initialize(owner);
             
-            result = new Collider2D[resultSize];
+            result = new Collider2D[ResultSize];
 
             contactFilter.useTriggers = true;
             contactFilter.useLayerMask = true;
@@ -69,24 +69,26 @@ namespace _Scripts.Agent.Players.InteractSystem
         }
 
         private void SetInteractUI()
-        {
-            InteractUISettingEvent evt = InteractUIEvent.InteractUISettingEvent;
-            
-            evt.Init(_interact != null, (_interact?.Position ?? Vector3.zero));
-            
-            EventBus<InteractUISettingEvent>.Raise(evt);
-        }
-
+            => EventBus<InteractUISettingEvent>.Raise(
+                InteractUIEvent.InteractUISettingEvent.Init(
+                    TryGetInteractPos(out Vector2 pos), pos));
+        
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, interactDistance);
 
-            if (_interact != null)
-            {
-                Gizmos.color = Color.green;
-                Gizmos.DrawSphere(_interact.Position, 0.3f);
-            }
+            if (!TryGetInteractPos(out Vector2 pos)) return;
+            
+            Gizmos.color = Color.green;
+            Gizmos.DrawSphere(pos, 0.3f);
+        }
+        
+        private bool TryGetInteractPos(out Vector2 pos)
+        {
+            bool a = _interact as Object != null;
+            pos = a ? _interact.Position : Vector2.zero;
+            return a;
         }
     }
 }

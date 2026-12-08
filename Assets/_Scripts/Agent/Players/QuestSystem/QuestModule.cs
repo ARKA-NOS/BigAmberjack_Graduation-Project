@@ -7,19 +7,20 @@ namespace _Scripts.Agent.Players.QuestSystem
     public class QuestModule : Module, IQuestModule, IAfterInitModule
     {
         private Dictionary<QuestKey, List<Quest>> _questDict;
-        
+        private AbstractQuestUpdateModule[] _updateModules = System.Array.Empty<AbstractQuestUpdateModule>();
+
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
             _questDict = new();
-            
+
         }
-        
+
         public void AfterInit()
         {
-            AbstractQuestUpdateModule[] questModuleList = GetComponentsInChildren<AbstractQuestUpdateModule>();
+            _updateModules = GetComponentsInChildren<AbstractQuestUpdateModule>();
 
-            foreach (AbstractQuestUpdateModule questModule in questModuleList)
+            foreach (AbstractQuestUpdateModule questModule in _updateModules)
             {
                 questModule.Init(_owner);
             }
@@ -62,6 +63,15 @@ namespace _Scripts.Agent.Players.QuestSystem
             }
         }
 
-        
+        public void ClearQuests()
+        {
+            _questDict.Clear();
+
+            foreach (AbstractQuestUpdateModule updateModule in _updateModules)
+            {
+                if (updateModule != null)
+                    updateModule.ResetProgress();
+            }
+        }
     }
 }
